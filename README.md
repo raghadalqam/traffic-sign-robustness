@@ -1,0 +1,69 @@
+# Evaluating the Robustness of Traffic Sign Recognition under Poor Visibility: A Comparative Study of SVM and CNN Models
+
+MSc in AI and Data Analytics, Palestine Ahliya University. Course: Introduction to Deep Learning.
+Student: **Raghad Alqam**. Course project #5: *Traffic Sign Recognition in Poor Visibility*.
+
+**Research question.** How do Gaussian blur, reduced brightness and simulated fog affect the performance of a HOG + SVM model and a small CNN in traffic-sign recognition?
+
+**What we do.** We train two models on GTSRB with the same track-aware split: a HOG + linear SVM baseline and a small Keras CNN.
+We then test both on the official test set, first on clean images and then on 9 degraded copies (blur, darkness and fog, each at 3 severities).
+The primary metric is Macro-F1. The full design was fixed before testing in [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md).
+
+## Run it in 3 steps (Windows, Python 3.13)
+
+**1. Install** (from the project folder):
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**2. Get the data.** Download these 3 files from the official GTSRB mirror
+(https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html, linked from https://benchmark.ini.rub.de/gtsrb_dataset.html):
+`GTSRB_Final_Training_Images.zip`, `GTSRB_Final_Test_Images.zip`, `GTSRB_Final_Test_GT.zip`.
+Unzip all three into `data/raw/GTSRB_extracted/`. You should then have `data/raw/GTSRB_extracted/GTSRB/Final_Training/Images/` and `data/raw/GTSRB_extracted/GT-final_test.csv`.
+
+**3. Run the pipeline:**
+```powershell
+.venv\Scripts\python.exe src\run_all.py
+```
+This runs, in order: dataset checks → split + preprocessing → HOG+SVM → CNN → robustness evaluation → figures.
+On an Intel i9-13900H CPU (no GPU) it takes about **[filled in after the final run]**. Results appear in `results/tables/` and `results/figures/`.
+
+The six notebooks in `notebooks/` walk through the same steps with explanations and saved outputs.
+
+## Repository layout
+| Path | Content |
+|---|---|
+| `src/config.py` | All paths and fixed settings (seeds, image size, HOG, CNN, degradation levels) |
+| `src/analyze_dataset.py` | Dataset checks (counts, balance, sizes, corrupt files, duplicates) |
+| `src/prepare_data.py` | Track-aware train/validation split, ROI crop, resize to 32×32 |
+| `src/hog_features.py`, `src/train_hog_svm.py` | Model 1: HOG + LinearSVC |
+| `src/train_cnn.py` | Model 2: small CNN |
+| `src/degradations.py` | Blur, darkness and fog functions |
+| `src/evaluate_robustness.py` | Final test-set evaluation under 10 conditions |
+| `src/make_figures.py` | Result figures |
+| `notebooks/` | 01–06 educational notebooks (executed) |
+| `results/` | Tables and figures used in the paper and poster |
+| `EXPERIMENT_PLAN.md`, `EXPERIMENT_LOG.md` | Pre-registered plan and log of every run |
+| `DATASET_DOSSIER.md` | Dataset documentation |
+| `research/` | Verified literature, notes, PDFs |
+
+## Results
+See `results/tables/test_results_summary.csv` (mean ± std over 3 seeds). Headline numbers will be added here after the final evaluation.
+
+## Citation
+If you use this code, cite the dataset:
+> J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel. The German Traffic Sign Recognition Benchmark: A multi-class classification competition. IEEE IJCNN 2011, pp. 1453–1460. doi:10.1109/IJCNN.2011.6033395
+
+## License
+Code: MIT License (see `LICENSE`). The GTSRB images are **not** included and are not covered by this license; they belong to their creators (INI, Ruhr-Universität Bochum) and are used for academic research with citation.
+
+## Known limitations
+- Degradations are **simulated** (mathematical blur, darkening and uniform fog). They are not recordings of real weather or night driving.
+- German signs only, one dataset, cropped signs (no detection step).
+- CPU-only training, a small tuning budget and one fixed CNN architecture. Results describe these two models, not every SVM or CNN.
+- 8 official test images are byte-identical to training images; metrics are also reported without them.
+- No claim about real-world driving safety.
+
+## AI assistance
+This project was developed with the help of an AI assistant (Claude, Anthropic). See [AI_USAGE_LOG.md](AI_USAGE_LOG.md) and [CONTRIBUTION_LOG.md](CONTRIBUTION_LOG.md).
