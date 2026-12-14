@@ -37,7 +37,7 @@ The six notebooks in `notebooks/` walk through the same steps with explanations 
 | `src/config.py` | All paths and fixed settings (seeds, image size, HOG, CNN, degradation levels) |
 | `src/analyze_dataset.py` | Dataset checks (counts, balance, sizes, corrupt files, duplicates) |
 | `src/prepare_data.py` | Track-aware train/validation split, ROI crop, resize to 32×32 |
-| `src/hog_features.py`, `src/train_hog_svm.py` | Model 1: HOG + LinearSVC |
+| `src/hog_features.py`, `src/train_hog_svm.py` | Model 1: HOG + linear SVM (hinge loss, SGD) |
 | `src/train_cnn.py` | Model 2: small CNN |
 | `src/degradations.py` | Blur, darkness and fog functions |
 | `src/evaluate_robustness.py` | Final test-set evaluation under 10 conditions |

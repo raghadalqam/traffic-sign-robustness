@@ -1,0 +1,8 @@
+﻿HOG features: train (31349, 1764), val (7860, 1764) (61.1s)
+{'alpha': 1e-05, 'val_macro_f1': 0.8881047401368183, 'val_accuracy': 0.9087786259541984, 'train_seconds': 74.21516561508179, 'epochs_used': 600}
+{'alpha': 0.0001, 'val_macro_f1': 0.889586626817471, 'val_accuracy': 0.9101781170483461, 'train_seconds': 41.442830085754395, 'epochs_used': 312}
+{'alpha': 0.001, 'val_macro_f1': 0.884808691223527, 'val_accuracy': 0.9081424936386768, 'train_seconds': 13.127525568008423, 'epochs_used': 85}
+Chosen alpha = 0.0001
+{'seed': 42, 'alpha': 0.0001, 'val_macro_f1': 0.889586626817471, 'val_accuracy': 0.9101781170483461, 'train_seconds': 41.453415393829346, 'epochs_used': 312}
+{'seed': 123, 'alpha': 0.0001, 'val_macro_f1': 0.8903185572408687, 'val_accuracy': 0.9099236641221374, 'train_seconds': 34.135884523391724, 'epochs_used': 234}
+{'seed': 2026, 'alpha': 0.0001, 'val_macro_f1': 0.8871284418250277, 'val_accuracy': 0.9083969465648855, 'train_seconds': 34.29580545425415, 'epochs_used': 241}

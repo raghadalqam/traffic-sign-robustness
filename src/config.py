@@ -31,8 +31,11 @@ HOG_ORIENTATIONS = 9
 HOG_PIXELS_PER_CELL = (4, 4)
 HOG_CELLS_PER_BLOCK = (2, 2)
 
-# SVM: values of C tried on the validation set (small tuning budget)
-SVM_C_VALUES = [0.01, 0.1, 1.0]
+# Linear SVM trained with SGD (hinge loss). alpha = regularisation strength
+# (alpha is roughly 1 / (C * number_of_samples): small alpha = large C).
+# Values tried on the validation set (small tuning budget, 3 values).
+SVM_ALPHA_VALUES = [1e-5, 1e-4, 1e-3]
+SVM_MAX_EPOCHS = 1000      # upper limit; SGD stops earlier when the loss stops improving
 
 # CNN training settings
 CNN_BATCH_SIZE = 64

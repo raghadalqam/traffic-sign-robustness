@@ -1,0 +1,20 @@
+{
+  "input": "RGB 32x32, pixels / 255",
+  "layers": "Conv32-Conv32-Pool-Conv64-Conv64-Pool-Flatten-Dense128-Dropout0.5-Dense43",
+  "trainable_parameters": 595531,
+  "loss": "sparse_categorical_crossentropy",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "max_epochs": 30,
+  "early_stopping": "val_loss, patience 5, restore best",
+  "checkpoint": "best val_loss",
+  "augmentation": "none",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "device": "CPU",
+  "tensorflow": "2.22.0"
+}

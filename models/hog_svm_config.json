@@ -1,0 +1,32 @@
+{
+  "hog": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      4,
+      4
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys",
+    "input": "grayscale 32x32",
+    "feature_length": 1764
+  },
+  "classifier": "StandardScaler + SGDClassifier(loss='hinge', penalty='l2') = linear SVM, one-vs-rest",
+  "alpha_candidates": [
+    1e-05,
+    0.0001,
+    0.001
+  ],
+  "chosen_alpha": 0.0001,
+  "max_epochs": 1000,
+  "tol": 0.001,
+  "selection_metric": "validation Macro-F1 (seed 42)",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "hog_extraction_seconds_train_plus_val": 61.05694913864136
+}

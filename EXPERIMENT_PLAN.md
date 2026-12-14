@@ -36,7 +36,8 @@ degradation types. We do **not** assume the CNN is more robust.
 ### Model 1: HOG + linear SVM (baseline)
 - HOG (`skimage.feature.hog`): 9 orientations, 4×4 pixels per cell, 2×2 cells per block, `L2-Hys` → 1,764 features.
 - Classifier: `sklearn.svm.LinearSVC` (one-vs-rest, squared hinge loss). A linear SVM is chosen because an RBF SVM on 31k × 1,764 features is much slower on a laptop CPU.
-- Tuning budget: C ∈ {0.01, 0.1, 1.0}, picked by **validation Macro-F1** (seed 42). That C is then used for every seed.
+  **→ changed to `SGDClassifier(loss="hinge")`, see Deviation D1.**
+- Tuning budget: C ∈ {0.01, 0.1, 1.0}, picked by **validation Macro-F1** (seed 42). That C is then used for every seed. **→ alpha ∈ {1e-5, 1e-4, 1e-3} (D1).**
 
 ### Model 2: Small CNN (TensorFlow / Keras)
 ```
@@ -83,4 +84,7 @@ Windows 11, Intel i9-13900H (14 cores / 20 threads), 16 GB RAM, Python 3.13.7, T
 native Windows TensorFlow ≥ 2.11 cannot use the RTX 4050 GPU). Exact versions: `requirements.txt`.
 
 ## Deviations
-(none yet)
+| # | Date | Change | Reason | Made before test evaluation? |
+|---|---|---|---|---|
+| D1 | 2026-12-14 22:50 | SVM solver: `LinearSVC` (liblinear) → `SGDClassifier(loss="hinge", penalty="l2")`, still a **linear SVM** (same objective: hinge loss + L2 penalty), one-vs-rest, trained by stochastic gradient descent. Tuning grid C ∈ {0.01, 0.1, 1} replaced by the equivalent regularisation grid **alpha ∈ {1e-5, 1e-4, 1e-3}** (3 values, same budget), max 1,000 epochs, tol 1e-3. | Measured cost: liblinear did not finish the first C value in 23 min on the full data. On a 1/8 subset (3,919 images), the primal solver needed 393 s for a single fit, which extrapolates to several hours for the 6 planned fits. | **Yes.** No model had been evaluated on validation or test when this was changed. |
+| D2 | 2026-12-14 22:50 | The CNN and SVM trainings ran **at the same time** (not one after the other, as planned) | Time saving after D1 | Yes. Training times reported are therefore approximate (shared CPU). |
