@@ -1,0 +1,19 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# data (large, downloaded from the official source; see README)
+data/raw/
+data/processed/*.npz
+data/processed/*_features.npy
+
+# large model artifacts (kept locally; small summaries are tracked)
+models/*.keras
+models/*.joblib
+models/*.h5
+
+# temporary
+*.tmp
+~$*

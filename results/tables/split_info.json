@@ -1,0 +1,14 @@
+{
+  "method": "StratifiedGroupKFold (scikit-learn), first of 5 folds used as validation",
+  "group": "group_id = class_id + '_' + track_id (one physical sign)",
+  "seed": 42,
+  "train_images": 31349,
+  "val_images": 7860,
+  "test_images": 12630,
+  "train_tracks": 1045,
+  "val_tracks": 262,
+  "overlapping_tracks": 0,
+  "classes_in_val": 43,
+  "image_size": 32,
+  "crop": "each image cropped to its annotated ROI before resizing (cv2.INTER_AREA)"
+}

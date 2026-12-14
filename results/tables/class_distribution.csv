@@ -1,0 +1,44 @@
+class_id,class_name,train_images,train_tracks,test_images
+0,Speed limit 20,210,7,60
+1,Speed limit 30,2220,74,720
+2,Speed limit 50,2250,75,750
+3,Speed limit 60,1410,47,450
+4,Speed limit 70,1980,66,660
+5,Speed limit 80,1860,62,630
+6,End of speed limit 80,420,14,150
+7,Speed limit 100,1440,48,450
+8,Speed limit 120,1410,47,450
+9,No passing,1470,49,480
+10,No passing for trucks,2010,67,660
+11,Right-of-way at next intersection,1320,44,420
+12,Priority road,2100,70,690
+13,Yield,2160,72,720
+14,Stop,780,26,270
+15,No vehicles,630,21,210
+16,Trucks prohibited,420,14,150
+17,No entry,1110,37,360
+18,General caution,1200,40,390
+19,Dangerous curve left,210,7,60
+20,Dangerous curve right,360,12,90
+21,Double curve,330,11,90
+22,Bumpy road,390,13,120
+23,Slippery road,510,17,150
+24,Road narrows on the right,270,9,90
+25,Road work,1500,50,480
+26,Traffic signals,600,20,180
+27,Pedestrians,240,8,60
+28,Children crossing,540,18,150
+29,Bicycles crossing,270,9,90
+30,Beware of ice/snow,450,15,150
+31,Wild animals crossing,780,26,270
+32,End of all limits,240,8,60
+33,Turn right ahead,689,23,210
+34,Turn left ahead,420,14,120
+35,Ahead only,1200,40,390
+36,Go straight or right,390,13,120
+37,Go straight or left,210,7,60
+38,Keep right,2070,69,690
+39,Keep left,300,10,90
+40,Roundabout mandatory,360,12,90
+41,End of no passing,240,8,60
+42,End of no passing for trucks,240,8,90
