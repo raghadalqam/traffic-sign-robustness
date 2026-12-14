@@ -18,6 +18,8 @@ Every run is recorded here, including failed or repeated runs. Times are local (
 | — | 2026-12-14 23:06 | **Models frozen** | All 6 models saved and committed; no further training or tuning after this point | | 🔒 |
 | 9 | 2026-12-14 23:10 | `evaluate_robustness.py` | **Official test set, run once**, 10 conditions × 2 models × 3 seeds | Clean Macro-F1: CNN 96.2 ± 0.4, SVM 87.5 ± 0.1. Severe drops (pp): blur CNN 15.8 / SVM 35.9; dark 10.9 / 4.0; fog 26.2 / 1.1. Full table: `results/tables/test_results_summary.csv` | ✅ |
 | 10 | 2026-12-14 23:12 | `make_figures.py`, notebooks 05–06 | Figures and error analysis | No errors | ✅ |
+| 11 | 2026-12-14 23:16–23:52 | `run_all.py` in a **separate copy** of the code + raw data (reproducibility check, after the results were final) | Whole pipeline from raw images: analysis, split, both models retrained from scratch, the same frozen test protocol, figures. Nothing was chosen from this run; the submitted results were not overwritten | Split, processed arrays, dataset summary: **identical**. Validation and test Macro-F1 for every model, seed and condition: **identical** (difference 0.0000). CNN best epochs identical (8 / 11 / 13). Total time **35.9 min** (CPU; partly shared with notebook execution) | ✅ reproducible |
+| 12 | 2026-12-14 23:30 | notebooks 01–06 | Re-executed after adding local/Colab support (no change to any analysis) | No errors; same outputs | ✅ |
 
 **Surprises (recorded as required by the course):**
 1. Under fog the simple HOG + SVM was almost unaffected, while the CNN dropped strongly; under severe fog the SVM beat the CNN for every seed.

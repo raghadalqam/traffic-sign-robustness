@@ -14,6 +14,9 @@ models/*.keras
 models/*.joblib
 models/*.h5
 
+# copies of deliverables (rebuilt by src/make_final_submission.py)
+final_submission/
+
 # temporary
 *.tmp
 ~$*

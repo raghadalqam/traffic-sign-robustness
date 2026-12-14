@@ -1,0 +1,11 @@
+# Google Colab only. Colab already has TensorFlow with GPU support, so it is NOT listed here
+# (installing another TensorFlow version could break Colab's GPU setup).
+# Most of these are already installed on Colab; pip then just confirms them.
+# The local (Windows) environment uses requirements.txt instead.
+numpy
+pandas
+matplotlib
+scikit-learn>=1.3
+scikit-image>=0.22
+opencv-python-headless
+joblib

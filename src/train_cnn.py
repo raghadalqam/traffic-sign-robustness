@@ -111,7 +111,9 @@ def main():
                    "max_epochs": CNN_MAX_EPOCHS,
                    "early_stopping": f"val_loss, patience {CNN_EARLY_STOP_PATIENCE}, restore best",
                    "checkpoint": "best val_loss", "augmentation": "none",
-                   "seeds": MODEL_SEEDS, "device": "CPU",
+                   "seeds": MODEL_SEEDS,
+                   # TensorFlow uses a GPU automatically when one is available (e.g. on Colab)
+                   "device": "GPU" if tf.config.list_physical_devices("GPU") else "CPU",
                    "tensorflow": tf.__version__}, f, indent=2)
 
 

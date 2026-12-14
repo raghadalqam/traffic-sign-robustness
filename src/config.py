@@ -3,14 +3,20 @@ config.py
 Central place for all paths and fixed experiment settings.
 Every other script imports from here, so one change here changes the whole project.
 """
+import os
 from pathlib import Path
 
 # ---------- Paths ----------
+# All paths are built from the project folder, so the code works on Windows, Linux and Colab.
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = PROJECT_DIR / "data" / "raw" / "GTSRB_extracted" / "GTSRB"
+# Folder with the unzipped GTSRB files. Default: data/raw/GTSRB_extracted.
+# The environment variable GTSRB_RAW_DIR can point somewhere else (the notebooks use
+# /content/GTSRB_extracted on Google Colab, because reading 50,000 small files from Drive is slow).
+RAW_ROOT = Path(os.environ.get("GTSRB_RAW_DIR", PROJECT_DIR / "data" / "raw" / "GTSRB_extracted"))
+RAW_DIR = RAW_ROOT / "GTSRB"
 TRAIN_IMAGES_DIR = RAW_DIR / "Final_Training" / "Images"
 TEST_IMAGES_DIR = RAW_DIR / "Final_Test" / "Images"
-TEST_GT_CSV = PROJECT_DIR / "data" / "raw" / "GTSRB_extracted" / "GT-final_test.csv"
+TEST_GT_CSV = RAW_ROOT / "GT-final_test.csv"
 
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
 MODELS_DIR = PROJECT_DIR / "models"

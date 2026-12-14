@@ -17,24 +17,38 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-**2. Get the data.** Download these 3 files from the official GTSRB mirror
-(https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html, linked from https://benchmark.ini.rub.de/gtsrb_dataset.html):
-`GTSRB_Final_Training_Images.zip`, `GTSRB_Final_Test_Images.zip`, `GTSRB_Final_Test_GT.zip`.
-Unzip all three into `data/raw/GTSRB_extracted/`. You should then have `data/raw/GTSRB_extracted/GTSRB/Final_Training/Images/` and `data/raw/GTSRB_extracted/GT-final_test.csv`.
+**2. Get the data** (about 365 MB, downloaded once):
+```powershell
+.venv\Scripts\python.exe src\download_data.py
+```
+This downloads `GTSRB_Final_Training_Images.zip`, `GTSRB_Final_Test_Images.zip` and `GTSRB_Final_Test_GT.zip` from the official GTSRB mirror
+(https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html, linked from https://benchmark.ini.rub.de/gtsrb_dataset.html),
+checks their SHA-256 checksums and unzips them into `data/raw/GTSRB_extracted/`. You can also download and unzip the three files by hand.
 
 **3. Run the pipeline:**
 ```powershell
 .venv\Scripts\python.exe src\run_all.py
 ```
 This runs, in order: dataset checks → split + preprocessing → HOG+SVM → CNN → robustness evaluation → figures.
-On an Intel i9-13900H CPU (no GPU) it takes about **[filled in after the final run]**. Results appear in `results/tables/` and `results/figures/`.
+On an Intel i9-13900H CPU (no GPU) it took **36 minutes** (measured on 14-12-2026; a re-run from the raw images reproduced every reported number exactly). Results appear in `results/tables/` and `results/figures/`.
 
 The six notebooks in `notebooks/` walk through the same steps with explanations and saved outputs.
+`python src/make_final_submission.py` copies the paper, poster, code and results into `final_submission/`.
+
+## Run the notebooks on Google Colab (optional, GPU)
+The notebooks detect Colab automatically; nothing has to be edited.
+1. Put the project folder `Traffic_Sign_Recognition_DL` in the root of **My Drive** (the contents of the code zip are enough).
+2. Open a notebook from Drive with Google Colaboratory. For notebook 04 choose *Runtime → Change runtime type → T4 GPU*.
+3. Run the setup cell and allow access to Google Drive. It installs `requirements_colab.txt` (Colab's own TensorFlow is kept, so the GPU works), downloads GTSRB once into `data/raw/zips/` on Drive and unzips it to Colab's local disk `/content/GTSRB_extracted`.
+
+Models, checkpoints, logs and results are saved in the project folder on Drive. Missing models are trained automatically; existing ones are never overwritten. TensorFlow uses the GPU automatically when present. GPU runs may differ slightly from the CPU numbers reported in the paper.
 
 ## Repository layout
 | Path | Content |
 |---|---|
 | `src/config.py` | All paths and fixed settings (seeds, image size, HOG, CNN, degradation levels) |
+| `src/download_data.py` | Downloads, checks (SHA-256) and unzips GTSRB |
+| `src/notebook_utils.py` | Small helpers so the notebooks run locally and on Colab |
 | `src/analyze_dataset.py` | Dataset checks (counts, balance, sizes, corrupt files, duplicates) |
 | `src/prepare_data.py` | Track-aware train/validation split, ROI crop, resize to 32×32 |
 | `src/hog_features.py`, `src/train_hog_svm.py` | Model 1: HOG + linear SVM (hinge loss, SGD) |
