@@ -16,3 +16,10 @@ Every run is recorded here, including failed or repeated runs. Times are local (
 | 7 | 2026-12-14 22:55 | `train_hog_svm.py` (SGD hinge) | Tuning (seed 42): alpha 1e-5 → 0.8881, **1e-4 → 0.8896**, 1e-3 → 0.8848 validation Macro-F1. Chosen alpha = 1e-4 | Final seeds: 42 = 0.8896, 123 = 0.8903, 2026 = 0.8871. **Mean 0.8890 ± 0.0017.** HOG extraction (train+val) 61 s; each fit 34–41 s | ✅ |
 | 8 | 2026-12-14 23:05 | notebooks 03, 04 | Executed with saved models | No errors | ✅ |
 | — | 2026-12-14 23:06 | **Models frozen** | All 6 models saved and committed; no further training or tuning after this point | | 🔒 |
+| 9 | 2026-12-14 23:10 | `evaluate_robustness.py` | **Official test set, run once**, 10 conditions × 2 models × 3 seeds | Clean Macro-F1: CNN 96.2 ± 0.4, SVM 87.5 ± 0.1. Severe drops (pp): blur CNN 15.8 / SVM 35.9; dark 10.9 / 4.0; fog 26.2 / 1.1. Full table: `results/tables/test_results_summary.csv` | ✅ |
+| 10 | 2026-12-14 23:12 | `make_figures.py`, notebooks 05–06 | Figures and error analysis | No errors | ✅ |
+
+**Surprises (recorded as required by the course):**
+1. Under fog the simple HOG + SVM was almost unaffected, while the CNN dropped strongly; under severe fog the SVM beat the CNN for every seed.
+2. The CNN's seed variance grows from 0.4 pp (clean) to 10.2 pp (severe fog).
+3. The 8 duplicated test images had no measurable effect (< 0.01 pp).

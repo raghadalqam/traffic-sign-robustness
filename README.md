@@ -49,7 +49,16 @@ The six notebooks in `notebooks/` walk through the same steps with explanations 
 | `research/` | Verified literature, notes, PDFs |
 
 ## Results
-See `results/tables/test_results_summary.csv` (mean ± std over 3 seeds). Headline numbers will be added here after the final evaluation.
+Official GTSRB test set, Macro-F1 (%), mean ± std over 3 seeds. Full table: `results/tables/test_results_summary.csv`.
+
+| Condition (severe level) | HOG + SVM | CNN |
+|---|---|---|
+| Clean | 87.5 ± 0.1 | **96.2 ± 0.4** |
+| Gaussian blur σ = 2 | 51.6 (−35.9 pp) | **80.5** (−15.8 pp) |
+| Brightness × 0.15 | 83.5 (−4.0 pp) | **85.3** (−10.9 pp) |
+| Fog t = 0.3 | **86.4** (−1.1 pp) | 70.0 ± 10.2 (−26.2 pp) |
+
+Main finding: the CNN is better on clean images and under blur, but much less robust to darkness and fog. Under severe fog the HOG + SVM is the better model. Higher clean accuracy did not mean higher robustness.
 
 ## Citation
 If you use this code, cite the dataset:
