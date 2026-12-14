@@ -1,0 +1,61 @@
+{
+  "test_images": 12630,
+  "excluded_in_sensitivity_check": 8,
+  "conditions": [
+    [
+      "clean",
+      "none",
+      null
+    ],
+    [
+      "blur",
+      "mild",
+      1.0
+    ],
+    [
+      "blur",
+      "moderate",
+      1.5
+    ],
+    [
+      "blur",
+      "severe",
+      2.0
+    ],
+    [
+      "dark",
+      "mild",
+      0.6
+    ],
+    [
+      "dark",
+      "moderate",
+      0.35
+    ],
+    [
+      "dark",
+      "severe",
+      0.15
+    ],
+    [
+      "fog",
+      "mild",
+      0.7
+    ],
+    [
+      "fog",
+      "moderate",
+      0.5
+    ],
+    [
+      "fog",
+      "severe",
+      0.3
+    ]
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ]
+}

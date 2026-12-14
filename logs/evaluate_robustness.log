@@ -1,0 +1,45 @@
+﻿.\.venv\Scripts\python.exe : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:1 char:456
++ ... _LEVEL="2"; .\.venv\Scripts\python.exe -u src\evaluate_robustness.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1797282197.220373   17324 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797282198.959827   17324 port.cc:153] oneDNN custom operations are on. You may see slightly different 
+numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the 
+environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+done: clean none
+done: blur mild
+done: blur moderate
+done: blur severe
+done: dark mild
+done: dark moderate
+done: dark severe
+done: fog mild
+done: fog moderate
+done: fog severe
+  model condition severity  parameter  macro_f1_mean  macro_f1_std  accuracy_mean  accuracy_std  macro_f1_drop_pp  accuracy_drop_pp
+    CNN     clean     none        NaN         0.9623        0.0041         0.9761        0.0015            0.0000            0.0000
+    CNN      blur     mild       1.00         0.9505        0.0042         0.9670        0.0034            1.1870            0.9105
+    CNN      blur moderate       1.50         0.9066        0.0184         0.9349        0.0125            5.5797            4.1198
+    CNN      blur   severe       2.00         0.8048        0.0353         0.8541        0.0359           15.7541           12.2064
+    CNN      dark     mild       0.60         0.9598        0.0044         0.9747        0.0027            0.2586            0.1399
+    CNN      dark moderate       0.35         0.9417        0.0083         0.9610        0.0087            2.0654            1.5123
+    CNN      dark   severe       0.15         0.8533        0.0380         0.8756        0.0605           10.9081           10.0501
+    CNN       fog     mild       0.70         0.9385        0.0123         0.9528        0.0139            2.3821            2.3383
+    CNN       fog moderate       0.50         0.8574        0.0514         0.8827        0.0557           10.4909            9.3481
+    CNN       fog   severe       0.30         0.7003        0.1018         0.7253        0.1181           26.2042           25.0884
+HOG+SVM     clean     none        NaN         0.8750        0.0009         0.9101        0.0008            0.0000            0.0000
+HOG+SVM      blur     mild       1.00         0.8373        0.0009         0.8782        0.0006            3.7672            3.1882
+HOG+SVM      blur moderate       1.50         0.6795        0.0008         0.7468        0.0021           19.5511           16.3262
+HOG+SVM      blur   severe       2.00         0.5155        0.0003         0.5924        0.0020           35.9446           31.7709
+HOG+SVM      dark     mild       0.60         0.8723        0.0009         0.9093        0.0006            0.2694            0.0818
+HOG+SVM      dark moderate       0.35         0.8669        0.0005         0.9033        0.0007            0.8132            0.6836
+HOG+SVM      dark   severe       0.15         0.8347        0.0012         0.8707        0.0012            4.0270            3.9430
+HOG+SVM       fog     mild       0.70         0.8740        0.0002         0.9104        0.0006            0.0948           -0.0317
+HOG+SVM       fog moderate       0.50         0.8705        0.0010         0.9069        0.0008            0.4445            0.3220
+HOG+SVM       fog   severe       0.30         0.8644        0.0001         0.9005        0.0003            1.0639            0.9607
