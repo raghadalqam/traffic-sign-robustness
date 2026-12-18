@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Traffic Sign Recognition Simulator</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>Smart Traffic Sign Recognition Simulator</h1>
+    <p class="subtitle">Evaluating the Robustness of Traffic Sign Recognition under Poor Visibility:
+      A Comparative Study of SVM and CNN Models</p>
+  </div>
+  <div class="topbar-right">
+    <div class="author">Raghad Alqam<span>MSc AI &amp; Data Analytics · Deep Learning, Project #5</span></div>
+    <button id="btnFullscreen" class="ghost" title="Full screen (F)">⛶ Full screen</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============ left: simulated scene + classifier pipeline ============ -->
+  <section class="left">
+    <div class="scene-wrap" id="sceneWrap">
+      <canvas id="scene" width="960" height="540"></canvas>
+      <div id="fogVeil"></div>
+      <canvas id="overlay" width="960" height="540"></canvas>
+      <div class="badge badge-scene">SIMULATED SCENE · visual context only</div>
+      <div class="badge badge-cond" id="hudCondition">Normal visibility</div>
+      <div class="scene-note">Vehicle motion is scripted. Predictions never steer, brake or control the car.</div>
+    </div>
+
+    <div class="scene-controls">
+      <button id="btnStart" class="primary">▶ Start</button>
+      <button id="btnNext">⏭ Next sign</button>
+      <button id="btnReset">↺ Reset</button>
+      <span class="divider"></span>
+      <span class="status" id="status">Press Start, or Next sign to classify immediately.</span>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="pipe-title">1 · Cropped sign</div>
+        <div class="thumb"><img id="imgOriginal" alt="original crop"></div>
+        <div class="pipe-caption" id="capOriginal">–</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-title">2 · Classifier input</div>
+        <div class="thumb pixel"><img id="imgDegraded" alt="degraded 32x32 input"></div>
+        <div class="pipe-caption" id="capDegraded">32×32 px, research degradation function</div>
+      </div>
+      <div class="pipe-arrow second">→</div>
+      <div class="pipe-results">
+        <div class="pipe-title">3 · Live model inference <span id="gtLabel" class="gt">Ground truth: –</span></div>
+        <div class="cards" id="cards">
+          <div class="card empty">No prediction yet.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ right: controls ============ -->
+  <aside class="panel">
+    <div class="group">
+      <h3>Visibility condition</h3>
+      <div class="seg seg-2" id="segCondition">
+        <button data-value="clean" class="on">Normal</button>
+        <button data-value="blur">Gaussian blur</button>
+        <button data-value="dark">Low brightness</button>
+        <button data-value="fog">Simulated fog</button>
+      </div>
+    </div>
+    <div class="group" id="groupSeverity">
+      <h3>Severity <span class="hint">(experiment settings)</span></h3>
+      <div class="seg seg-3" id="segSeverity">
+        <button data-value="mild">Mild<small></small></button>
+        <button data-value="moderate" class="on">Moderate<small></small></button>
+        <button data-value="severe">Severe<small></small></button>
+      </div>
+    </div>
+    <div class="group">
+      <h3>Model</h3>
+      <div class="seg seg-3" id="segModel">
+        <button data-value="svm">HOG + SVM</button>
+        <button data-value="cnn">CNN</button>
+        <button data-value="compare" class="on">Compare both</button>
+      </div>
+      <label class="row">Trained model seed
+        <select id="selSeed"></select>
+      </label>
+    </div>
+    <div class="group">
+      <h3>Sign images</h3>
+      <div class="seg seg-1" id="segSource">
+        <button data-value="sample" class="on">Illustrative examples (12)</button>
+        <button data-value="test">Random official test image</button>
+        <button data-value="upload">Upload a cropped sign…</button>
+      </div>
+      <input type="file" id="fileUpload" accept="image/*" hidden>
+      <p class="small" id="sourceNote">Examples from the official GTSRB test set, chosen by a fixed rule
+        without running the models. Illustrative only, not evidence of performance.</p>
+    </div>
+    <div class="group note">
+      <strong>What this demo is</strong>
+      Our models classify a <em>cropped</em> sign image (step 1 → 2). They do not detect signs in the
+      street scene and do not drive. Weather is simulated; these results do not establish real-world
+      driving safety.
+    </div>
+    <div class="keys">Keys: <b>Space</b> start/pause · <b>N</b> next sign · <b>R</b> reset · <b>F</b> full screen</div>
+  </aside>
+</main>
+
+<!-- ============ research dashboard (saved results, not live) ============ -->
+<section class="dashboard">
+  <div class="dash-head">
+    <h2>Research results <span class="tag-measured">MEASURED · saved experiment results, not live</span></h2>
+    <p class="small" id="dashSource">Official GTSRB test set (12,630 images). Test Macro-F1, mean ± std over 3 seeds.</p>
+  </div>
+  <div class="dash-body">
+    <div class="charts" id="charts"></div>
+    <div class="insight">
+      <div class="insight-now" id="insightNow"></div>
+      <div class="insight-key" id="insightKey"></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="scene.js?v=4"></script>
+<script src="charts.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

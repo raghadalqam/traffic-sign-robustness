@@ -1,0 +1,151 @@
+{
+  "note": "Illustrative examples from the official GTSRB test set. Chosen by a fixed rule (class list, crop width >= 50 px, random pick with seed 2026) WITHOUT running the models. Not evidence of general model performance.",
+  "selection_seed": 2026,
+  "min_crop_width": 50,
+  "samples": [
+    {
+      "id": 0,
+      "file": "test_10435_class14.png",
+      "test_filename": "10435.ppm",
+      "test_index": 10435,
+      "class_id": 14,
+      "class_name": "Stop",
+      "crop_size": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": 1,
+      "file": "test_02125_class13.png",
+      "test_filename": "02125.ppm",
+      "test_index": 2125,
+      "class_id": 13,
+      "class_name": "Yield",
+      "crop_size": [
+        103,
+        94
+      ]
+    },
+    {
+      "id": 2,
+      "file": "test_00314_class01.png",
+      "test_filename": "00314.ppm",
+      "test_index": 314,
+      "class_id": 1,
+      "class_name": "Speed limit 30",
+      "crop_size": [
+        55,
+        46
+      ]
+    },
+    {
+      "id": 3,
+      "file": "test_07915_class02.png",
+      "test_filename": "07915.ppm",
+      "test_index": 7915,
+      "class_id": 2,
+      "class_name": "Speed limit 50",
+      "crop_size": [
+        50,
+        49
+      ]
+    },
+    {
+      "id": 4,
+      "file": "test_04195_class05.png",
+      "test_filename": "04195.ppm",
+      "test_index": 4195,
+      "class_id": 5,
+      "class_name": "Speed limit 80",
+      "crop_size": [
+        67,
+        66
+      ]
+    },
+    {
+      "id": 5,
+      "file": "test_06355_class17.png",
+      "test_filename": "06355.ppm",
+      "test_index": 6355,
+      "class_id": 17,
+      "class_name": "No entry",
+      "crop_size": [
+        50,
+        92
+      ]
+    },
+    {
+      "id": 6,
+      "file": "test_01109_class12.png",
+      "test_filename": "01109.ppm",
+      "test_index": 1109,
+      "class_id": 12,
+      "class_name": "Priority road",
+      "crop_size": [
+        57,
+        56
+      ]
+    },
+    {
+      "id": 7,
+      "file": "test_05318_class18.png",
+      "test_filename": "05318.ppm",
+      "test_index": 5318,
+      "class_id": 18,
+      "class_name": "General caution",
+      "crop_size": [
+        109,
+        102
+      ]
+    },
+    {
+      "id": 8,
+      "file": "test_07966_class25.png",
+      "test_filename": "07966.ppm",
+      "test_index": 7966,
+      "class_id": 25,
+      "class_name": "Road work",
+      "crop_size": [
+        133,
+        130
+      ]
+    },
+    {
+      "id": 9,
+      "file": "test_04529_class28.png",
+      "test_filename": "04529.ppm",
+      "test_index": 4529,
+      "class_id": 28,
+      "class_name": "Children crossing",
+      "crop_size": [
+        82,
+        78
+      ]
+    },
+    {
+      "id": 10,
+      "file": "test_10293_class33.png",
+      "test_filename": "10293.ppm",
+      "test_index": 10293,
+      "class_id": 33,
+      "class_name": "Turn right ahead",
+      "crop_size": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": 11,
+      "file": "test_08199_class40.png",
+      "test_filename": "08199.ppm",
+      "test_index": 8199,
+      "class_id": 40,
+      "class_name": "Roundabout mandatory",
+      "crop_size": [
+        83,
+        84
+      ]
+    }
+  ]
+}
