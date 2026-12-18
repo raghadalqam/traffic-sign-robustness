@@ -43,6 +43,16 @@ The notebooks detect Colab automatically; nothing has to be edited.
 
 Models, checkpoints, logs and results are saved in the project folder on Drive. Missing models are trained automatically; existing ones are never overwritten. TensorFlow uses the GPU automatically when present. GPU runs may differ slightly from the CPU numbers reported in the paper.
 
+## Poster Day demo: Smart Traffic Sign Recognition Simulator (optional)
+This is an interactive page. A virtual car drives along a simulated road, and each traffic sign it reaches is cropped and classified **live** by the saved HOG + SVM and CNN models. The demo uses the same preprocessing and degradation functions and the same severities as the experiments.
+- Start it with a double-click on `demo\RUN_DEMO.bat`, or with `.venv\Scripts\python.exe demo\server.py`. The browser opens at http://127.0.0.1:8765.
+- You can choose the visibility condition, the severity, the model (HOG + SVM, CNN or both) and the seed (42 by default). Images can be illustrative examples, random official test images, or your own cropped sign.
+- A dashboard shows the **saved** test results next to the single **live** prediction, and the two are clearly labelled.
+- The demo needs the trained models in `models/` (step 3 above). It works offline, and it only reads research files: nothing is trained or changed.
+- `demo/test_demo.py` checks that the demo predictions are identical to the predictions saved by the experiment.
+
+Details are in [demo/README.md](demo/README.md), with an Arabic explanation in `demo/DEMO_EXPLANATION_AR.md`. The demo classifies cropped signs only. It does not detect signs in the scene, does not control the car, and shows nothing about real-world driving safety.
+
 ## Repository layout
 | Path | Content |
 |---|---|
@@ -58,6 +68,7 @@ Models, checkpoints, logs and results are saved in the project folder on Drive. 
 | `src/make_figures.py` | Result figures |
 | `notebooks/` | 01–06 educational notebooks (executed) |
 | `results/` | Tables and figures used in the paper and poster |
+| `demo/` | Poster Day demo: local web server, driving-scene page, live inference, checks |
 | `EXPERIMENT_PLAN.md`, `EXPERIMENT_LOG.md` | Pre-registered plan and log of every run |
 | `DATASET_DOSSIER.md` | Dataset documentation |
 | `research/` | Verified literature, notes, PDFs |
@@ -79,7 +90,7 @@ If you use this code, cite the dataset:
 > J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel. The German Traffic Sign Recognition Benchmark: A multi-class classification competition. IEEE IJCNN 2011, pp. 1453–1460. doi:10.1109/IJCNN.2011.6033395
 
 ## License
-Code: MIT License (see `LICENSE`). The GTSRB images are **not** included and are not covered by this license; they belong to their creators (INI, Ruhr-Universität Bochum) and are used for academic research with citation.
+Code: MIT License (see `LICENSE`). The GTSRB images are **not** included and are not covered by this license; they belong to their creators (INI, Ruhr-Universität Bochum) and are used for academic research with citation. The only exception is 12 small sign crops from the GTSRB test set in `demo/sample_images/`, kept for the demo. They are also covered by the GTSRB terms and this citation, not by the MIT License.
 
 ## Known limitations
 - Degradations are **simulated** (mathematical blur, darkening and uniform fog). They are not recordings of real weather or night driving.
