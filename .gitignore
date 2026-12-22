@@ -20,3 +20,6 @@ final_submission/
 # temporary
 *.tmp
 ~$*
+
+# final deliverables (rebuilt by submission_build/build_submission.py)
+FINAL_SUBMISSION_RAGHAD_ALQAM/
