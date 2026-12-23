@@ -2,7 +2,7 @@
 
 Team size: 1 student (Raghad Alqam). The student is responsible for all roles (data, model, evaluation, writing) and worked with extensive AI assistance (see AI_USAGE_LOG.md).
 
-**How this log was made:** at the student's request, the AI assistant compiled the "Student" column on 2026-12-22 from the student's dated messages in the project. It lists only actions that are documented there. Reading, study and other work outside these messages are not listed.
+**How this log was made:** at the student's request, the AI assistant compiled the "Student" column on 2026-12-22 and 2026-12-23 from the student's dated messages in the project. It lists only actions that are documented there. Reading, study and other work outside these messages are not listed.
 
 | Date | Student (Raghad): own actions | AI assistant actions (summary) |
 |---|---|---|
@@ -16,6 +16,7 @@ Team size: 1 student (Raghad Alqam). The student is responsible for all roles (d
 | 2026-12-22 | Decided that the paper was too long and too advanced for the course, and set the requirements for a shorter and simpler version | Wrote the 8-page version |
 | 2026-12-22 | Approved the 8-page version as the final paper. Defined the content of the final submission and what to leave out | Revised the poster and prepared the code package |
 | 2026-12-22 | Requested corrections to the final paper: authors of reference [8], limits of the track-aware split, no artificial degradation in training, and no unsupported claim about class imbalance and accuracy | Checked the sources and made the corrections |
+| 2026-12-23 | Manually revised the text of the paper, using HumanizeAI for language revision (as stated by the student). Reviewed the list of issues and approved the scientific corrections and the update of the AI disclosure | Formatted the paper, listed the issues, applied the approved corrections |
 
 ## Peer review record (required by the course)
 Status on 2026-12-22, as stated by the student: no peer review has taken place yet.
