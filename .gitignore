@@ -1,25 +1,7 @@
-# environment
 .venv/
 __pycache__/
-*.pyc
 .ipynb_checkpoints/
-
-# data (large, downloaded from the official source; see README)
-data/raw/
-data/processed/*.npz
-data/processed/*_features.npy
-
-# large model artifacts (kept locally; small summaries are tracked)
+data/
 models/*.keras
 models/*.joblib
-models/*.h5
-
-# copies of deliverables (rebuilt by src/make_final_submission.py)
-final_submission/
-
-# temporary
-*.tmp
-~$*
-
-# final deliverables (rebuilt by submission_build/build_submission.py)
-FINAL_SUBMISSION_RAGHAD_ALQAM/
+demo/sample_images/*.png

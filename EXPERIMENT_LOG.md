@@ -24,4 +24,4 @@ Every run is recorded here, including failed or repeated runs. Times are local (
 **Surprises (recorded as required by the course):**
 1. Under fog the simple HOG + SVM was almost unaffected, while the CNN dropped strongly; under severe fog the SVM beat the CNN for every seed.
 2. The CNN's seed variance grows from 0.4 pp (clean) to 10.2 pp (severe fog).
-3. The 8 duplicated test images had no measurable effect (< 0.01 pp).
+3. The 8 duplicated test images had almost no effect on Macro-F1 (< 0.01 pp on clean images, at most 0.07 pp over all conditions and seeds).

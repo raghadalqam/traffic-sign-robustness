@@ -11,7 +11,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 STEPS = ["analyze_dataset.py", "prepare_data.py", "train_hog_svm.py",
-         "train_cnn.py", "evaluate_robustness.py", "make_figures.py"]
+         "train_cnn.py", "evaluate_robustness.py", "make_figures.py", "make_paper_figures.py"]
 
 start = time.time()
 for step in STEPS:

@@ -1,7 +1,7 @@
 # Smart Traffic Sign Recognition Simulator (Poster Day demo)
 
 An interactive, educational demo of the research project
-*Evaluating the Robustness of Traffic Sign Recognition under Poor Visibility: A Comparative Study of SVM and CNN Models*.
+*Traffic Sign Classification under Simulated Poor Visibility: A Robustness Comparison of HOG + SVM and a Small CNN*.
 
 A virtual car drives along a simulated road. When a traffic sign comes close, the **cropped sign image**
 is sent to the **real saved models** (HOG + SVM and CNN), after the **same degradation function used in
@@ -23,10 +23,11 @@ A dashboard next to it shows the **saved aggregate test results** of the study.
 The browser opens at http://127.0.0.1:8765 after about 10 seconds, while the 6 saved models load.
 To stop the demo, close the black console window (or press Ctrl+C in it).
 
-Requirements: the project's `.venv` (see the main README, step 1) and the saved models in `models/`.
+Requirements: the project's `.venv`, the GTSRB data and the trained models in `models/` (main README, steps 1 to 3).
+The 12 example images are not in this repository. Create them once with `.venv\Scripts\python.exe demo\make_demo_samples.py`.
 No internet, no paid service and no new Python package are needed: the server uses Python's
 built-in `http.server`. The random-test-image option also needs the GTSRB test images in `data/raw/`
-(main README, step 2); the 12 illustrative examples work without them.
+(main README, step 2).
 
 ## How to use it on Poster Day
 | Control | What it does |
@@ -62,11 +63,10 @@ shows the real performance. (With seed 42, clean images: 11 of 12 correct for ea
 |---|---|
 | `server.py` | Small local web server; answers the page's requests (`/api/predict`, `/api/results`, ...) |
 | `inference.py` | Loads the saved models and runs them, using the project's own functions from `src/` |
-| `make_demo_samples.py` | Creates `sample_images/` (run once; already done) |
+| `make_demo_samples.py` | Creates the images in `sample_images/` (run once) |
 | `test_demo.py` | Automatic checks (see below) |
 | `web/` | The page: `index.html`, `style.css`, `scene.js` (road scene), `charts.js` (results), `app.js` (connects everything) |
 | `RUN_DEMO.bat` | Double-click launcher |
-| `DEMO_EXPLANATION_AR.md` | Arabic explanation for the student |
 
 ## Checks
 ```

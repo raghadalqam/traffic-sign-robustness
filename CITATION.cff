@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it and the GTSRB dataset."
+type: software
+title: "Traffic Sign Classification under Simulated Poor Visibility: A Robustness Comparison of HOG + SVM and a Small CNN"
+authors:
+  - given-names: Raghad
+    family-names: Alqam
+    affiliation: "Palestine Ahliya University"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/raghadalqam/traffic-sign-robustness"
+references:
+  - type: conference-paper
+    title: "The German Traffic Sign Recognition Benchmark: A multi-class classification competition"
+    authors:
+      - {given-names: J., family-names: Stallkamp}
+      - {given-names: M., family-names: Schlipsing}
+      - {given-names: J., family-names: Salmen}
+      - {given-names: C., family-names: Igel}
+    collection-title: "Proc. Int. Joint Conf. Neural Networks (IJCNN)"
+    year: 2011
+    doi: 10.1109/IJCNN.2011.6033395

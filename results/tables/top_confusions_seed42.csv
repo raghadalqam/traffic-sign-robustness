@@ -1,0 +1,101 @@
+model,condition,severity,true,predicted,images
+HOG+SVM,clean,none,Speed limit 80,Speed limit 50,47
+HOG+SVM,clean,none,Speed limit 30,Speed limit 50,41
+HOG+SVM,clean,none,End of speed limit 80,Speed limit 70,35
+HOG+SVM,clean,none,Speed limit 30,Speed limit 80,34
+HOG+SVM,clean,none,General caution,Traffic signals,32
+HOG+SVM,blur,mild,Speed limit 30,Speed limit 80,113
+HOG+SVM,blur,mild,Speed limit 50,Speed limit 80,79
+HOG+SVM,blur,mild,Speed limit 60,Speed limit 80,68
+HOG+SVM,blur,mild,General caution,Traffic signals,54
+HOG+SVM,blur,mild,Double curve,Wild animals crossing,44
+HOG+SVM,blur,moderate,Speed limit 50,Speed limit 80,298
+HOG+SVM,blur,moderate,Speed limit 30,Speed limit 80,246
+HOG+SVM,blur,moderate,Speed limit 70,Speed limit 80,176
+HOG+SVM,blur,moderate,General caution,Traffic signals,139
+HOG+SVM,blur,moderate,Speed limit 60,Speed limit 80,132
+HOG+SVM,blur,severe,Speed limit 70,Speed limit 80,316
+HOG+SVM,blur,severe,Speed limit 30,Speed limit 80,307
+HOG+SVM,blur,severe,Speed limit 50,Speed limit 80,234
+HOG+SVM,blur,severe,Speed limit 60,Speed limit 80,139
+HOG+SVM,blur,severe,Speed limit 50,Speed limit 30,132
+HOG+SVM,dark,mild,Speed limit 30,Speed limit 80,46
+HOG+SVM,dark,mild,Speed limit 30,Speed limit 50,36
+HOG+SVM,dark,mild,Speed limit 60,Speed limit 80,33
+HOG+SVM,dark,mild,End of speed limit 80,Speed limit 70,32
+HOG+SVM,dark,mild,End of no passing,No passing,29
+HOG+SVM,dark,moderate,Speed limit 30,Speed limit 80,65
+HOG+SVM,dark,moderate,Speed limit 60,Speed limit 80,40
+HOG+SVM,dark,moderate,General caution,Traffic signals,39
+HOG+SVM,dark,moderate,Speed limit 120,Speed limit 80,37
+HOG+SVM,dark,moderate,Speed limit 30,Speed limit 50,32
+HOG+SVM,dark,severe,Speed limit 50,Speed limit 80,132
+HOG+SVM,dark,severe,Speed limit 30,Speed limit 80,110
+HOG+SVM,dark,severe,Speed limit 70,Speed limit 80,78
+HOG+SVM,dark,severe,General caution,Traffic signals,69
+HOG+SVM,dark,severe,Speed limit 60,Speed limit 80,65
+HOG+SVM,fog,mild,Speed limit 30,Speed limit 50,40
+HOG+SVM,fog,mild,Speed limit 30,Speed limit 80,38
+HOG+SVM,fog,mild,Speed limit 80,Speed limit 50,37
+HOG+SVM,fog,mild,End of speed limit 80,Speed limit 70,33
+HOG+SVM,fog,mild,Speed limit 60,Speed limit 80,33
+HOG+SVM,fog,moderate,Speed limit 30,Speed limit 80,48
+HOG+SVM,fog,moderate,Speed limit 60,Speed limit 80,36
+HOG+SVM,fog,moderate,General caution,Traffic signals,36
+HOG+SVM,fog,moderate,General caution,Road work,34
+HOG+SVM,fog,moderate,Speed limit 30,Speed limit 50,33
+HOG+SVM,fog,severe,Speed limit 30,Speed limit 80,73
+HOG+SVM,fog,severe,Speed limit 60,Speed limit 80,45
+HOG+SVM,fog,severe,Speed limit 50,Speed limit 80,40
+HOG+SVM,fog,severe,General caution,Traffic signals,39
+HOG+SVM,fog,severe,Speed limit 70,Speed limit 80,38
+CNN,clean,none,General caution,Traffic signals,38
+CNN,clean,none,End of no passing,No passing,20
+CNN,clean,none,Speed limit 120,Yield,18
+CNN,clean,none,Traffic signals,Road work,15
+CNN,clean,none,Priority road,Turn left ahead,9
+CNN,blur,mild,General caution,Traffic signals,36
+CNN,blur,mild,Speed limit 120,Yield,21
+CNN,blur,mild,Traffic signals,Road work,20
+CNN,blur,mild,Pedestrians,Speed limit 30,18
+CNN,blur,mild,End of no passing,No passing,15
+CNN,blur,moderate,Speed limit 60,Speed limit 80,68
+CNN,blur,moderate,General caution,Traffic signals,40
+CNN,blur,moderate,Speed limit 80,Speed limit 50,26
+CNN,blur,moderate,Speed limit 20,Speed limit 70,26
+CNN,blur,moderate,General caution,Roundabout mandatory,26
+CNN,blur,severe,Speed limit 60,Speed limit 80,194
+CNN,blur,severe,Speed limit 50,Speed limit 80,111
+CNN,blur,severe,Speed limit 70,Speed limit 100,92
+CNN,blur,severe,Speed limit 30,Speed limit 80,61
+CNN,blur,severe,Speed limit 120,Speed limit 100,61
+CNN,dark,mild,General caution,Traffic signals,33
+CNN,dark,mild,End of no passing,No passing,20
+CNN,dark,mild,Speed limit 120,Yield,18
+CNN,dark,mild,Traffic signals,Road work,16
+CNN,dark,mild,Pedestrians,General caution,10
+CNN,dark,moderate,Speed limit 100,Speed limit 80,38
+CNN,dark,moderate,General caution,Traffic signals,36
+CNN,dark,moderate,Slippery road,Dangerous curve right,27
+CNN,dark,moderate,Pedestrians,General caution,25
+CNN,dark,moderate,End of no passing,No passing,20
+CNN,dark,severe,Speed limit 100,Speed limit 80,92
+CNN,dark,severe,Speed limit 120,Speed limit 80,41
+CNN,dark,severe,Ahead only,Dangerous curve right,41
+CNN,dark,severe,General caution,Traffic signals,40
+CNN,dark,severe,Beware of ice/snow,Dangerous curve right,39
+CNN,fog,mild,General caution,Traffic signals,32
+CNN,fog,mild,Traffic signals,Road work,22
+CNN,fog,mild,Speed limit 120,Yield,20
+CNN,fog,mild,Speed limit 100,Speed limit 70,19
+CNN,fog,mild,End of no passing,No passing,17
+CNN,fog,moderate,No passing for trucks,No passing,87
+CNN,fog,moderate,End of speed limit 80,End of all limits,81
+CNN,fog,moderate,Speed limit 100,No vehicles,50
+CNN,fog,moderate,General caution,Traffic signals,37
+CNN,fog,moderate,Speed limit 120,No vehicles,37
+CNN,fog,severe,No passing for trucks,No passing,129
+CNN,fog,severe,No passing for trucks,No vehicles,116
+CNN,fog,severe,End of speed limit 80,End of all limits,116
+CNN,fog,severe,No passing for trucks,End of all limits,85
+CNN,fog,severe,Speed limit 120,Keep right,78

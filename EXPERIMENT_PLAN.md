@@ -1,7 +1,7 @@
-# Experiment Plan (pre-registered)
+# Experiment Plan (pre-specified)
 
 **Written:** 2026-12-14, before any model was evaluated on the official test set.
-**Status:** frozen. Any later change is listed in the "Deviations" section at the bottom with a reason.
+**Status:** frozen. The plan was fixed in the local Git history before testing; it was not published in a public registry. Any later change is listed in the "Deviations" section at the bottom with a reason.
 
 ## 1. Research question
 How do Gaussian blur, reduced brightness and simulated fog affect the traffic-sign

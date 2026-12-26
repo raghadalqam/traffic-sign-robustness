@@ -8,13 +8,13 @@ All numbers below were **measured by `src/analyze_dataset.py` and `src/prepare_d
 |---|---|
 | Name | German Traffic Sign Recognition Benchmark (GTSRB), final release |
 | Owner / creators | Real-Time Computer Vision group, Institut für Neuroinformatik (INI), Ruhr-Universität Bochum: J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel |
-| Official page | https://benchmark.ini.rub.de/gtsrb_dataset.html (on 2026-12-14 it redirected to the maintainer's page https://github.com/houbensebastian/GermanTrafficSignBenchmarks; snapshot saved in `research/notes/GTSRB_official_README_snapshot_2026-12-14.md`) |
+| Official page | https://benchmark.ini.rub.de/gtsrb_dataset.html (on 2026-12-14 it redirected to the maintainer's page https://github.com/houbensebastian/GermanTrafficSignBenchmarks) |
 | Download host | Official mirror linked from that page: `https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/` |
 | Files used | `GTSRB_Final_Training_Images.zip` (276,294,756 B), `GTSRB_Final_Test_Images.zip` (88,978,620 B), `GTSRB_Final_Test_GT.zip` (99,620 B). The two test file sizes match the host's file list. |
 | Archive date on host | 2019-05-10 (files themselves dated 2010–2011) |
 | Version | "Final" training set (= online-competition training + test data) and official final test set, IJCNN 2011 |
 | Access / download date | 2026-12-14 |
-| Integrity | SHA-256 checksums in `data/raw/SHA256SUMS.txt` (the host publishes no checksums, so these are for our own reproducibility) |
+| Integrity | SHA-256 checksums in `src/download_data.py` (the host publishes no checksums, so these are for our own reproducibility) |
 
 **Citation (required by the maintainers):**
 J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel. *The German Traffic Sign Recognition Benchmark: A multi-class classification competition.* Proc. IEEE IJCNN, pp. 1453–1460, 2011. doi:10.1109/IJCNN.2011.6033395.
@@ -48,7 +48,7 @@ Full description: J. Stallkamp et al., *Man vs. computer: Benchmarking machine l
 | Image height (min / median / max) | 25 / 43 / 225 px | 25 / 43 / 232 px |
 | Tracks | 1,307 (29–30 images each, mostly 30) | no track information (shuffled on purpose) |
 
-**Class imbalance:** the largest training class is 2 "Speed limit 50" (2,250 images) and the smallest are class 0 "Speed limit 20", 19 and 37 (210 images each), a **ratio of 10.7 : 1**. Speed-limit signs make up about a third of the data. The test set has the same proportions. Per-class counts: `results/tables/class_distribution.csv`; figure: `results/figures/class_distribution.png`.
+**Class imbalance:** the largest training class is 2 "Speed limit 50" (2,250 images) and the smallest are class 0 "Speed limit 20", 19 and 37 (210 images each), a **ratio of 10.7 : 1**. Speed-limit signs make up about a third of the data. The test set has similar proportions. Per-class counts: `results/tables/class_distribution.csv`; figure: `results/figures/class_distribution.png`.
 → This is why **Macro-F1** (every class has equal weight) is the primary metric.
 
 Class names (0–42) are listed in `src/config.py` and `results/tables/class_distribution.csv`.
@@ -63,8 +63,8 @@ Class names (0–42) are listed in `src/config.py` and `results/tables/class_dis
 
 - Method: `sklearn.model_selection.StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)`; fold 1 = validation. Groups = physical-sign tracks, stratified by class.
 - **Overlapping tracks between train and validation: 0** (checked with an `assert` in the code).
-- Why: images in one track are nearly identical. A random image-level split would put the same physical sign in train and validation and give an over-optimistic validation score (data leakage). The dataset authors made their own train/test split in the same way: "taking into account class and track membership" (Stallkamp et al., 2012, Sec. 3.2).
-- Saved split: `data/processed/split_assignment.csv`; per-class counts: `results/tables/split_class_counts.csv`.
+- Why: images in one track are very similar. A random image-level split would put the same physical sign in train and validation and give an over-optimistic validation score (data leakage). The dataset authors made their own train/test split in the same way: "taking into account class and track membership" (Stallkamp et al., 2012, Sec. 3.2).
+- The split is written to `data/processed/split_assignment.csv` by `src/prepare_data.py`; per-class counts: `results/tables/split_class_counts.csv`.
 
 ### Duplicates (measured)
 | Check | Result |
@@ -75,7 +75,7 @@ Class names (0–42) are listed in `src/config.py` and `results/tables/class_dis
 | Test images whose dHash appears in training | 128 (172 hash matches, 104 with the same label) |
 
 **Interpretation.**
-- The 8 exact duplicates are unexpected, because the authors state that each physical sign appears only once. They are a small data-integrity issue (0.06% of the test set). We **keep the official test set unchanged**, so our results stay comparable with other GTSRB work, and we also report the clean-test metrics **without these 8 images** as a sensitivity check.
+- The 8 exact duplicates are unexpected, because the authors state that each physical sign appears only once. They are a small data-integrity issue (0.06% of the test set). We **keep the official test set unchanged**, so our results stay comparable with other GTSRB work, and we also report all metrics **without these 8 images** as a sensitivity check (`results/tables/test_results_per_seed.csv`).
 - The dHash matches are only *candidates*. A 64-bit hash of a tiny, low-contrast image often collides for images that merely look similar (e.g., dark, blurry signs); 68 of the 172 matches even have different labels. We do not treat them as proven duplicates.
 - Within-track near-duplicates are expected by design; the track-aware split handles them.
 
@@ -100,6 +100,7 @@ Class names (0–42) are listed in `src/config.py` and `results/tables/class_dis
 | Stop conditions (no lawful access / target leakage / test used for tuning) | None triggered. The 8 duplicates are not target leakage into inputs; they are reported. |
 
 ## Representative samples
+The first two files are not in the public repository, because GTSRB has no explicit license. `src/analyze_dataset.py` creates them.
 - `results/figures/sample_per_class.png`: one image per class
 - `results/figures/example_track.png`: one complete track (30 images of the same physical sign)
 - `results/figures/image_size_histogram.png`: original image sizes
