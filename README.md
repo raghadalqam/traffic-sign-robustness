@@ -9,6 +9,8 @@ Course project for *Introduction to Deep Learning*, December 2026.
 
 ![Test Macro-F1 of both models under blur, reduced brightness and fog](results/figures/macro_f1_vs_severity.png)
 
+**[Try the demo in your browser](https://raghadalqam.github.io/traffic-sign-robustness/)**: it works on a phone, nothing to install.
+
 ## At a glance
 | | |
 |---|---|
@@ -134,7 +136,7 @@ This runs the dataset checks, split, both trainings, the robustness test and the
 
 On Linux or macOS, use `python3.13 -m venv .venv` and `.venv/bin/python` instead (not tested).
 
-**Trained models are not included.** Step 3 creates them in `models/`. A full second run on the original computer gave identical results; other hardware or library versions can give small differences. The predictions of the original models are in `results/test_predictions.npz`, so the results can be checked without training.
+**The original model files are not included.** Step 3 creates them in `models/`. Only the compact weights of the browser demo are in `docs/`. A full second run on the original computer gave identical results; other hardware or library versions can give small differences. The predictions of the original models are in `results/test_predictions.npz`, so the results can be checked without training.
 
 ## Notebooks
 The six notebooks in [`notebooks/`](notebooks) explain the same steps and contain their saved outputs. The explanations are in Arabic; the code is in English.
@@ -156,9 +158,17 @@ The notebooks contain a set-up cell for Colab. **This path has not been tested o
 4. Run the cells in order. The notebooks download the data and create missing models.
 
 ## Interactive demo
+### In the browser
+**https://raghadalqam.github.io/traffic-sign-robustness/**
+
+Choose a test sign, add blur, darkness or fog, and compare both models. The saved models run on the visitor's own device; nothing is uploaded. The page shows 96 images drawn at random from the test set, as 32 × 32 model inputs. On 1,000 test images in all 10 conditions with 3 seeds (30,000 predictions per model), the browser version gave the saved HOG + SVM prediction every time and a different CNN prediction 3 times.
+
+The files are in [`docs/`](docs); [`demo/build_web_demo.py`](demo/build_web_demo.py) creates the weights and `data.json` from the trained models.
+
+### On your computer
 A local web page with a simulated road scene. It classifies cropped signs with the trained models and shows the effect of blur, darkness and fog. It does not detect signs and does not drive.
 
-The demo needs the dataset and the trained models, so run the three steps above first. Then:
+This demo needs the dataset and the trained models, so run the three steps above first. Then:
 ```powershell
 .venv\Scripts\python.exe demo\make_demo_samples.py
 .venv\Scripts\python.exe demo\server.py
@@ -176,7 +186,8 @@ Open http://127.0.0.1:8765. The first command creates the 12 example images from
 | `notebooks/` | Six executed notebooks |
 | `results/` | Saved tables, figures and predictions; the main table is `results/tables/test_results_summary.csv` |
 | `logs/`, `models/` | Training logs and model settings |
-| `demo/` | Interactive demo |
+| `demo/` | Interactive demo for a computer |
+| `docs/` | Browser demo (GitHub Pages) |
 | `REFERENCES.md`, `CITATION.cff` | References and citation file |
 | `CONTRIBUTION_LOG.md`, `AI_USAGE_LOG.md` | Contributions and use of AI |
 
@@ -196,7 +207,7 @@ To cite this project, use [CITATION.cff](CITATION.cff). Please also cite the dat
 
 All references are in [REFERENCES.md](REFERENCES.md).
 
-The code has an [MIT License](LICENSE). The license does not cover GTSRB. No explicit license was found on the official dataset pages (last checked on 2026-12-26); they ask users to cite the paper above. The data is therefore used only for study and with citation, and the dataset files are not redistributed. A small number of low-resolution example images remain in the figures and notebook outputs, only to explain the method and the errors. They belong to the dataset authors and will be removed on request.
+The code has an [MIT License](LICENSE). The license does not cover GTSRB. No explicit license was found on the official dataset pages (last checked on 2026-12-26); they ask users to cite the paper above. The data is therefore used only for study and with citation, and the dataset files are not redistributed. A small number of low-resolution example images remain in the figures and notebook outputs, and 96 images of 32 × 32 pixels are in the browser demo, only to explain the method and the errors. They belong to the dataset authors and will be removed on request.
 
 ## AI assistance disclosure
 The author selected the research topic, defined project requirements, approved the experimental design, manually revised the manuscript, and approved the final corrections. Claude (Anthropic) was extensively used: it suggested the experimental design, implemented most of the code, ran the experiments, searched the literature, and drafted the analysis, the manuscript, and the poster. ChatGPT (OpenAI) was used for conceptual explanation, research guidance, code understanding, and paper review. HumanizeAI was used for language revision of the manuscript, including rewording of sentences. The author is solely responsible for the content of the paper, results interpretation, and conclusions.
